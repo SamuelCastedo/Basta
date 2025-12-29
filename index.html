@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>BASTA 🔥</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+#categoria {
+    font-size: 1.6rem;
+    padding: 25px;
+    border: 2px solid white;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+button {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px;
+    margin: 8px 0;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>BASTA</h1>
+
+    <div id="categoria">Presiona INICIAR</div>
+
+    <button id="btnInicio" onclick="siguiente()">Iniciar</button>
+    <button onclick="reiniciar()">Reiniciar</button>
+    <button onclick="pantallaCompleta()">Pantalla completa</button>
+</div>
+
+<script>
+let iniciado = false;
+
+function siguiente() {
+    fetch("/categoria")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("categoria").innerText = data;
+            document.getElementById("btnInicio").innerText = "Siguiente";
+            iniciado = true;
+        });
+}
+
+function reiniciar() {
+    document.getElementById("categoria").innerText = "Presiona INICIAR";
+    document.getElementById("btnInicio").innerText = "Iniciar";
+    iniciado = false;
+}
+
+function pantallaCompleta() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+}
+</script>
+
+</body>
+</html>
